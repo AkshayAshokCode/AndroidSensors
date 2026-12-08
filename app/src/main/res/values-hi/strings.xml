@@ -196,6 +196,7 @@
     <string name="tagline_bubble_level">सटीक लेवल टूल</string>
     <string name="tagline_space_ball">गुरुत्वाकर्षण भौतिकी सिमुलेशन</string>
     <string name="tagline_wifi_pulse">इंटरनेट वापस आने पर सूचना देता है</string>
+    <string name="dashboard_reorder_hint">क्रम बदलने के लिए किसी कार्ड को दबाकर रखें और खींचें</string>
     <string name="wifi_pulse_not_available">इस डिवाइस पर वाई-फ़ाई उपलब्ध नहीं है</string>
     <string name="wifi_pulse_status_online">वाई-फ़ाई पर ऑनलाइन</string>
     <string name="wifi_pulse_status_no_internet">वाई-फ़ाई कनेक्ट है · इंटरनेट नहीं</string>
