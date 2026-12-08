@@ -1,5 +1,6 @@
 package com.akshayAshokCode.androidsensors.presentation
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -123,7 +124,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             Log.d(TAG, "Clicked Item:" + it.itemId)
             when (it.itemId) {
                 R.id.inAppReview -> {
-                    triggerInAppReview()
+                    // The user asked to review, so open the Play Store listing. The in-app review
+                    // sheet is quota-limited and may show nothing (Google advises against
+                    // launching it from a button); it stays for the automatic prompt after wins.
+                    openPlayStoreListing()
                     drawerLayout.closeDrawers()
                     true
                 }
@@ -259,6 +263,20 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             if (task.isSuccessful) {
                 manager.launchReviewFlow(this, task.result)
             }
+        }
+    }
+
+    private fun openPlayStoreListing() {
+        AnalyticsManager.logReviewRequested()
+        val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName"))
+            .setPackage("com.android.vending")
+        val web = Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://play.google.com/store/apps/details?id=$packageName"))
+        try {
+            startActivity(market)
+        } catch (_: ActivityNotFoundException) {
+            // No Play Store app: open the listing in a browser, if there is one
+            try { startActivity(web) } catch (_: ActivityNotFoundException) { }
         }
     }
 

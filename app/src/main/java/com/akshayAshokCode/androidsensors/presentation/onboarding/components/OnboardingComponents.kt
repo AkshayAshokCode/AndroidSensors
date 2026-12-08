@@ -114,27 +114,36 @@ fun OnboardingBottomBar(
         PageIndicator(pageCount = pageCount, currentPage = currentPage)
 
         if (isLastPage) {
-            // GET STARTED — full-width primary action
-            Box(
-                modifier         = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-                    .background(OCyan, RoundedCornerShape(12.dp))
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication        = null,
-                        onClick           = onNext ?: {}
-                    ),
-                contentAlignment = Alignment.Center
+            // BACK (subtle) + GET STARTED (primary, fills the rest of the row)
+            Row(
+                modifier              = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment     = Alignment.CenterVertically
             ) {
-                Text(
-                    text          = stringResource(R.string.onboarding_get_started_button).uppercase(),
-                    color         = OVoid,
-                    fontSize      = 13.sp,
-                    fontWeight    = FontWeight.Bold,
-                    fontFamily    = FontFamily.Monospace,
-                    letterSpacing = 1.5.sp
-                )
+                if (onBack != null) {
+                    OnboardingBackButton(onClick = onBack, modifier = Modifier.height(52.dp))
+                }
+                Box(
+                    modifier         = Modifier
+                        .weight(1f)
+                        .height(52.dp)
+                        .background(OCyan, RoundedCornerShape(12.dp))
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication        = null,
+                            onClick           = onNext ?: {}
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text          = stringResource(R.string.onboarding_get_started_button).uppercase(),
+                        color         = OVoid,
+                        fontSize      = 13.sp,
+                        fontWeight    = FontWeight.Bold,
+                        fontFamily    = FontFamily.Monospace,
+                        letterSpacing = 1.5.sp
+                    )
+                }
             }
         } else {
             // Next page — outlined secondary button
@@ -144,25 +153,7 @@ fun OnboardingBottomBar(
                 verticalAlignment     = Alignment.CenterVertically
             ) {
                 if (onBack != null) {
-                    Box(
-                        modifier         = Modifier
-                            .border(0.5.dp, OGrid, RoundedCornerShape(10.dp))
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication        = null,
-                                onClick           = onBack
-                            )
-                            .padding(horizontal = 18.dp, vertical = 10.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            stringResource(R.string.onboarding_back).uppercase(),
-                            color         = Color.White.copy(alpha = 0.45f),
-                            fontSize      = 10.sp,
-                            fontFamily    = FontFamily.Monospace,
-                            letterSpacing = 0.8.sp
-                        )
-                    }
+                    OnboardingBackButton(onClick = onBack)
                 } else {
                     Spacer(Modifier.width(0.dp))
                 }
@@ -190,6 +181,35 @@ fun OnboardingBottomBar(
                 }
             }
         }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// OnboardingBackButton — subtle outlined BACK, used on every page after the first
+// ─────────────────────────────────────────────────────────────────────────────
+@Composable
+private fun OnboardingBackButton(
+    onClick : () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier         = modifier
+            .border(0.5.dp, OGrid, RoundedCornerShape(10.dp))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication        = null,
+                onClick           = onClick
+            )
+            .padding(horizontal = 18.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            stringResource(R.string.onboarding_back).uppercase(),
+            color         = Color.White.copy(alpha = 0.45f),
+            fontSize      = 10.sp,
+            fontFamily    = FontFamily.Monospace,
+            letterSpacing = 0.8.sp
+        )
     }
 }
 

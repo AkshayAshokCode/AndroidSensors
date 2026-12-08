@@ -1,5 +1,6 @@
 package com.akshayAshokCode.androidsensors.presentation.onboarding.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -37,6 +38,11 @@ fun OnboardingScreen(
 ) {
     val pagerState = rememberPagerState(pageCount = { 2 })
     val coroutineScope = rememberCoroutineScope()
+
+    // System Back goes to the previous page instead of leaving the app mid-onboarding
+    BackHandler(enabled = pagerState.currentPage > 0) {
+        coroutineScope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
+    }
 
     val voidColor = Color(0xFF050510)
     val gridColor = Color(0xFF1A1A3E)

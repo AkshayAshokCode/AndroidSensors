@@ -94,7 +94,7 @@ class MetalDetector : Fragment(), SensorEventListener {
         // Initialize formatter
         val symbols = DecimalFormatSymbols(Locale.US)
         symbols.decimalSeparator = '.'
-        DECIMAL_FORMATTER = DecimalFormat("#.0", symbols)
+        DECIMAL_FORMATTER = DecimalFormat("0.0", symbols)
 
         // Initialize sensor manager
         sensorManager = context?.getSystemService(AppCompatActivity.SENSOR_SERVICE) as SensorManager
