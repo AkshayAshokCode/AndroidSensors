@@ -25,6 +25,7 @@ object AnalyticsManager {
         const val RECALIBRATE_TAPPED   = "recalibrate_tapped"
         const val BALL_THROWN          = "ball_thrown"
         const val SENSOR_UNAVAILABLE   = "sensor_unavailable"
+        const val DASHBOARD_REORDERED  = "dashboard_reordered"
         const val INTERNET_ALERT_ARMED     = "internet_alert_armed"
         const val INTERNET_ALERT_FIRED     = "internet_alert_fired"
         const val INTERNET_ALERT_CANCELLED = "internet_alert_cancelled"
@@ -41,6 +42,7 @@ object AnalyticsManager {
         const val ALERT_STYLE      = "alert_style"
         const val OUTCOME          = "outcome"
         const val TARGET           = "target"
+        const val TOP_FEATURE      = "top_feature"
     }
 
     // ── Feature name constants ────────────────────────────────────────────────
@@ -57,6 +59,13 @@ object AnalyticsManager {
     fun logFeatureOpened(featureName: String) {
         firebaseAnalytics.logEvent(Events.FEATURE_OPENED, Bundle().apply {
             putString(Params.FEATURE_NAME, featureName)
+        })
+    }
+
+    /** The user dragged a dashboard card to a new place. top_feature = the card now in the first slot. */
+    fun logDashboardReordered(topFeature: String) {
+        firebaseAnalytics.logEvent(Events.DASHBOARD_REORDERED, Bundle().apply {
+            putString(Params.TOP_FEATURE, topFeature)
         })
     }
 

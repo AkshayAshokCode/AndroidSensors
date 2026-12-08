@@ -197,7 +197,7 @@
 
     <!-- MainActivity Strings -->
     <string name="feedback_subject">Android Sensors App Feedback</string>
-    <string name="feedback_email" translatable="false">akshayashokan1054@gmail.com</string>
+    <string name="feedback_email" translatable="false">gameday.review1@gmail.com</string>
     <string name="update_downloaded">An update has just been downloaded.</string>
     <string name="update_restart">RESTART</string>
     <string name="feedback_body_template">Hi 👋\n\nThanks for using Android Sensors!\n\nPlease share your feedback below 👇\n(Write your feedback below — you can delete this text)\n\n• What were you trying to do?\n• What worked well?\n• What didn\'t work or felt confusing?\n• Any feature request?\n\n\n\n\n\n--------------------\nDevice Info:\n• Device: %1$s %2$s\n• Android Version: %3$s\n• App Version: %4$s\n--------------------</string>
@@ -208,6 +208,7 @@
     <string name="tagline_bubble_level">Precision leveling tool</string>
     <string name="tagline_space_ball">Gravity physics sim</string>
     <string name="tagline_wifi_pulse">Alerts you when the internet is back</string>
+    <string name="dashboard_reorder_hint">Hold and drag a card to change the order</string>
 
     <!-- ═══ Wi-Fi Pulse ═══
          Translator notes: "Wi-Fi Pulse" is the feature name — do not translate it.

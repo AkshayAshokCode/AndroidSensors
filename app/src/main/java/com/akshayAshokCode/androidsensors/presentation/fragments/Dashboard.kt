@@ -40,7 +40,9 @@ class Dashboard : Fragment() {
     private var isFirstView = true
     private var playEntryAnim = true
 
-    private val sensors = SensorRepository().getSensors()
+    private val allSensors = SensorRepository().getSensors()
+    private var sensors = allSensors
+    private var showReorderHint = false
 
     // ── Lifecycle ─────────────────────────────────────────────────────────────
 
@@ -51,6 +53,16 @@ class Dashboard : Fragment() {
     ): View {
         sensorManager = context
             ?.getSystemService(AppCompatActivity.SENSOR_SERVICE) as SensorManager
+
+        // User's saved card order. Tools added in a later version, which the saved order
+        // doesn't know about, go at the end in their default order.
+        val savedOrder = PreferencesManager.getDashboardOrder(requireContext())
+        sensors = if (savedOrder == null) allSensors else {
+            val byId = allSensors.associateBy { it.id }
+            savedOrder.mapNotNull { byId[it] }.distinct() +
+                allSensors.filter { it.id !in savedOrder }
+        }
+        showReorderHint = savedOrder == null
 
         // Single availability check — respects fallback logic from Tier-1 fixes
         sensors.forEach { sensor ->
@@ -74,13 +86,31 @@ class Dashboard : Fragment() {
                     sensors            = sensors,
                     availability       = availability,
                     playEntryAnimation = playEntryAnim,
+                    showReorderHint    = showReorderHint,
                     onSensorClick      = { clickedSensor(it) },
+                    onReorder          = { saveOrder(it) },
                     onMenuClick        = { openDrawer() }
                 )
             }
         }
         rootView = composeView
         return composeView
+    }
+
+    private fun saveOrder(newOrder: List<SensorModel>) {
+        if (newOrder.map { it.id } == sensors.map { it.id }) return
+        sensors = newOrder
+        PreferencesManager.setDashboardOrder(requireContext(), newOrder.map { it.id })
+        featureName(newOrder.first().id)?.let { AnalyticsManager.logDashboardReordered(it) }
+    }
+
+    private fun featureName(id: Int): String? = when (id) {
+        Constants.METAL_DETECTOR    -> AnalyticsManager.Features.METAL_DETECTOR
+        Constants.GRAVITY_METER     -> AnalyticsManager.Features.GRAVITY_METER
+        Constants.BUBBLE_LEVEL_TOOL -> AnalyticsManager.Features.BUBBLE_LEVEL
+        Constants.SPACE_BALL        -> AnalyticsManager.Features.SPACE_BALL
+        Constants.WIFI_PULSE        -> AnalyticsManager.Features.WIFI_PULSE
+        else -> null
     }
 
     private fun openDrawer() {

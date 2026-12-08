@@ -196,6 +196,7 @@
     <string name="tagline_bubble_level">精准水平仪</string>
     <string name="tagline_space_ball">重力物理模拟</string>
     <string name="tagline_wifi_pulse">网络恢复时提醒你</string>
+    <string name="dashboard_reorder_hint">长按并拖动卡片可调整顺序</string>
     <string name="wifi_pulse_not_available">此设备不支持 Wi-Fi</string>
     <string name="wifi_pulse_status_online">已通过 Wi-Fi 在线</string>
     <string name="wifi_pulse_status_no_internet">Wi-Fi 已连接 · 无法上网</string>

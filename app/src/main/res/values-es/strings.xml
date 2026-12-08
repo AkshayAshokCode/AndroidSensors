@@ -196,6 +196,7 @@
     <string name="tagline_bubble_level">Nivel de precisión</string>
     <string name="tagline_space_ball">Simulador de física con gravedad</string>
     <string name="tagline_wifi_pulse">Te avisa cuando vuelve internet</string>
+    <string name="dashboard_reorder_hint">Mantén pulsada una tarjeta y arrástrala para cambiar el orden</string>
     <string name="wifi_pulse_not_available">El Wi-Fi no está disponible en este dispositivo</string>
     <string name="wifi_pulse_status_online">En línea por Wi-Fi</string>
     <string name="wifi_pulse_status_no_internet">Wi-Fi conectado · sin internet</string>

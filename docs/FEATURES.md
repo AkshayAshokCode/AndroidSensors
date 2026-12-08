@@ -214,6 +214,7 @@ Switching Wi-Fi on or off during a wait switches what it watches.
 **Dashboard (home)**
 - Grid of the 5 tools with a short tagline and a **Ready / Offline** badge (Offline when the phone lacks the needed sensor).
 - Animated entry with a light haptic tick per card on first open.
+- **Reorder:** hold a card and drag it to a new spot, so favourite tools sit at the top. The order is saved. A hint ("Hold and drag a card to change the order") shows under the grid until the user reorders once.
 - Drawer: **Write us a review** and **Send feedback** (email with device and app version prefilled).
 
 **Onboarding (first launch only)**

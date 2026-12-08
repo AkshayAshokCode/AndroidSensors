@@ -16,6 +16,7 @@ object PreferencesManager {
     private const val KEY_SESSION_COUNT        = "session_count"
     private const val KEY_ALERT_ARMED_AT       = "internet_alert_armed_at"
     private const val KEY_ALERT_RING           = "internet_alert_ring"
+    private const val KEY_DASHBOARD_ORDER      = "dashboard_order"
 
     private const val WINS_REQUIRED = 4
 
@@ -91,5 +92,15 @@ object PreferencesManager {
 
     fun setAlertRing(context: Context, ring: Boolean) {
         getPreferences(context).edit { putBoolean(KEY_ALERT_RING, ring) }
+    }
+
+    /** Feature IDs in the order the user arranged the dashboard, or null if they never reordered it. */
+    fun getDashboardOrder(context: Context): List<Int>? =
+        getPreferences(context).getString(KEY_DASHBOARD_ORDER, null)
+            ?.split(',')
+            ?.mapNotNull { it.toIntOrNull() }
+
+    fun setDashboardOrder(context: Context, ids: List<Int>) {
+        getPreferences(context).edit { putString(KEY_DASHBOARD_ORDER, ids.joinToString(",")) }
     }
 }
